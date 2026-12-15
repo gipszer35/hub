@@ -1,0 +1,12 @@
+[submodule "apps-text"]
+	path = apps-text
+	url = https://github.com/gipszer35/apps-text
+[submodule "apps-img"]
+	path = apps-img
+	url = https://github.com/gipszer35/apps-img
+[submodule "apps-audio"]
+	path = apps-audio
+	url = https://github.com/gipszer35/apps-audio
+[submodule "apps-game"]
+	path = apps-game
+	url = https://github.com/gipszer35/apps-game
