@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <memory>
 #include <queue>
@@ -10,6 +11,7 @@ vector<vector<int>> tree;
 class TreeNode {
  public:
    TreeNode(int id, TreeNode *parent) : id(id), parent(parent) {}
+
    int id;
    TreeNode *parent;
    vector<unique_ptr<TreeNode>> children;
@@ -20,32 +22,43 @@ void addEdge(int a, int b) {
    tree[b].push_back(a);
 }
 
+// Build a rooted tree using unique_ptr ownership.
 unique_ptr<TreeNode> rootTree(int node, TreeNode *parentNode) {
    unique_ptr<TreeNode> current = make_unique<TreeNode>(node, parentNode);
 
    for (int child : tree[node]) {
       if (parentNode == nullptr || child != parentNode->id) {
          unique_ptr<TreeNode> childPtr = rootTree(child, current.get());
-         current->children.push_back(std::move(childPtr));
+         current->children.push_back(move(childPtr));
       }
    }
+
    return current;
 }
 
+// Print the tree level by level using BFS.
 void print_tree(TreeNode *root) {
+   if (root == nullptr)
+      return;
+
    queue<pair<TreeNode *, int>> q;
    int level = 0;
    q.push({root, level});
 
    while (!q.empty()) {
-      auto pair = q.front();
+      auto current = q.front();
       q.pop();
-      TreeNode *node = pair.first;
-      if (level != pair.second) {
-         cout << endl; // add a new line before the next level
-         level = pair.second;
+
+      TreeNode *node = current.first;
+      int nodeLevel = current.second;
+
+      if (level != nodeLevel) {
+         cout << endl; // Start a new level.
+         level = nodeLevel;
       }
+
       cout << "level=" << level << " id=" << node->id << endl;
+
       for (const auto &childPtr : node->children) {
          q.push({childPtr.get(), level + 1});
       }
