@@ -4,7 +4,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -g -I. -Iinclude
 
 LDFLAGS = -lspdlog -lfmt -pthread
 
-TARGETS = dijkstra tree_centers lru rooting_tree
+TARGETS = dijkstra tree_centers lru rooting_tree priority_queue
 
 all: $(TARGETS)
 
